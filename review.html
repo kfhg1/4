@@ -1,128 +1,81 @@
-<!-- الكود يبدأ من هنا -->
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>جدول المراجعة - منصة ذكرني</title>
-<script>
-  if (!localStorage.getItem("loggedIn")) {
-    window.location.href = "login.html";
-  }
-</script>
-
+  <script>
+    if (!localStorage.getItem("loggedIn")) {
+      window.location.href = "login.html";
+    }
+  </script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
   <style>
-    body { font-family: Tahoma, sans-serif; background-color: #f0f4f3; margin: 0; padding: 0; }
-    header { background-color: #006c35; color: white; padding: 15px 20px; display: flex; align-items: center; justify-content: space-between; }
+    body { font-family: Tahoma, sans-serif; background: #f9fcf8; margin: 0; }
+    header { background-color: #006c35; color: white; padding: 15px 20px; display: flex; justify-content: space-between; align-items: center; }
     .logo { display: flex; align-items: center; gap: 12px; }
-    header img { height: 50px; }
-    header h1 { margin: 0; font-size: 1.5rem; }
+    header img { height: 60px; background: white; border-radius: 10px; padding: 5px; }
     nav a { color: white; margin-left: 15px; text-decoration: none; font-weight: bold; }
-    .container { max-width: 900px; margin: 40px auto; background: #fff; padding: 30px; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
-    h2 { text-align: center; color: #004d24; }
-    form { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; margin-bottom: 20px; }
-    input, select, button { padding: 10px; border-radius: 6px; border: 1px solid #ccc; font-size: 1rem; }
-    button { background-color: #006c35; color: white; cursor: pointer; }
+    .container { max-width: 900px; margin: 40px auto; padding: 20px; background: #fff; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
+    h2 { text-align: center; color: #004d24; margin-bottom: 30px; }
+    table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+    th, td { padding: 12px; border: 1px solid #ccc; text-align: center; }
+    th { background-color: #e1f3e8; color: #006c35; }
+    input, select { padding: 8px; border-radius: 6px; border: 1px solid #ccc; }
+    button { background-color: #006c35; color: white; border: none; padding: 8px 16px; border-radius: 6px; cursor: pointer; font-weight: bold; }
     button:hover { background-color: #004d24; }
-    table { width: 100%; border-collapse: collapse; }
-    th, td { padding: 12px; text-align: center; border-bottom: 1px solid #ddd; }
-    th { background-color: #e0f2e9; color: #004d24; }
-    .edit-btn, .delete-btn { background-color: #ffc107; border: none; color: #fff; padding: 6px 10px; border-radius: 5px; cursor: pointer; margin: 0 3px; }
-    .delete-btn { background-color: #dc3545; }
-    footer { background: linear-gradient(135deg, #004d24, #006c35); color: #e0f2e9; padding: 30px 20px; text-align: center; }
-    .footer-container { display: flex; flex-wrap: wrap; justify-content: center; max-width: 1000px; margin: auto; gap: 30px; }
+    .delete-btn { background-color: #d9534f; }
+    .delete-btn:hover { background-color: #b52b27; }
+
+    footer { background: linear-gradient(135deg, #004d24, #006c35); color: #e0f2e9; padding: 30px 20px; text-align: center; margin-top: 60px; }
+    .footer-container { display: flex; flex-wrap: wrap; justify-content: center; gap: 30px; max-width: 1000px; margin: auto; }
     .footer-section { flex: 1 1 250px; background: rgba(255,255,255,0.08); padding: 20px; border-radius: 12px; }
-    .footer-section h3 { font-size: 1.2rem; color: #a4d29f; display: flex; justify-content: center; align-items: center; gap: 10px; }
-    .footer-section a { color: #d0f0c0; text-decoration: none; font-weight: 600; }
+    .footer-section h3 { color: #a4d29f; font-size: 1.2rem; margin-bottom: 10px; }
+    .footer-section a { color: #d0f0c0; text-decoration: none; font-weight: bold; }
   </style>
 </head>
-<body onload="checkLogin()">
+<body>
   <header>
     <div class="logo">
-      <img src="https://upload.wikimedia.org/wikipedia/ar/thumb/7/75/شعار_جامعة_جازان.svg/1200px-شعار_جامعة_جازان.svg.png" alt="شعار الجامعة">
+      <img src="https://upload.wikimedia.org/wikipedia/ar/thumb/7/75/شعار_جامعة_جازان.svg/200px-شعار_جامعة_جازان.svg.png" alt="شعار جامعة جازان" />
       <h1>منصة ذكرني</h1>
     </div>
     <nav>
-      <a href="index.html">الصفحة الرئيسية</a>
+      <a href="index.html">الرئيسية</a>
+      <a href="assistant.html">المساعد الذكي</a>
+      <a href="community.html">المجتمع</a>
       <a href="login.html">تسجيل الدخول</a>
     </nav>
   </header>
 
   <div class="container">
-    <h2>📅 جدول المراجعة</h2>
-    <form onsubmit="addSubject(event)">
-      <input type="text" id="subject" placeholder="اسم المادة" required>
-      <select id="priority">
-        <option value="1">عالية</option>
-        <option value="2">متوسطة</option>
-        <option value="3">منخفضة</option>
-      </select>
-      <select id="day">
-        <option>الأحد</option>
-        <option>الإثنين</option>
-        <option>الثلاثاء</option>
-        <option>الأربعاء</option>
-        <option>الخميس</option>
-        <option>الجمعة</option>
-        <option>السبت</option>
-      </select>
-      <input type="date" id="date" required>
+    <h2><i class="fa-solid fa-table-list"></i> جدول المراجعة</h2>
+
+    <form onsubmit="addMaterial(event)">
+      <label>اسم المادة: <input type="text" id="subject" required></label>
+      <label>التاريخ: <input type="date" id="date" required></label>
+      <label>الأولوية:
+        <select id="priority">
+          <option value="عالية">📌 عالية</option>
+          <option value="متوسطة">🟡 متوسطة</option>
+          <option value="منخفضة">🔽 منخفضة</option>
+        </select>
+      </label>
       <button type="submit">إضافة</button>
     </form>
+
     <table id="reviewTable">
       <thead>
-        <tr><th>المادة</th><th>الأولوية</th><th>اليوم</th><th>التاريخ</th><th>تمت المراجعة؟</th><th>الخيارات</th></tr>
+        <tr>
+          <th>المادة</th>
+          <th>التاريخ</th>
+          <th>الأولوية</th>
+          <th>تمت المراجعة؟</th>
+          <th>الإجراءات</th>
+        </tr>
       </thead>
       <tbody></tbody>
     </table>
-  </div>
-
-  <!-- ✅ استبيان رضا المستفيد -->
-  <div class="container" style="background:#fff;border:1px solid #ccc;padding:20px;border-radius:10px;margin-top:40px;">
-    <h3 style="color:#006c35;text-align:center;">📝 استبيان رضا المستفيد</h3>
-    <form id="feedbackForm" onsubmit="submitSurvey(event)">
-      <label>١- ما مدى رضاك عن جودة الخدمة المقدمة؟</label><br>
-      <label><input type="radio" name="q1" value="غير راض تماماً"> غير راض تماماً</label><br>
-      <label><input type="radio" name="q1" value="غير راض"> غير راض</label><br>
-      <label><input type="radio" name="q1" value="محايد"> محايد</label><br>
-      <label><input type="radio" name="q1" value="راض"> راض</label><br>
-      <label><input type="radio" name="q1" value="راض جداً"> راض جداً</label><br><br>
-
-      <label>٢- ما مدى سرعة الحصول على الخدمة؟</label><br>
-      <label><input type="radio" name="q2" value="بطيئة جداً"> بطيئة جداً</label><br>
-      <label><input type="radio" name="q2" value="بطيئة"> بطيئة</label><br>
-      <label><input type="radio" name="q2" value="متوسطة"> متوسطة</label><br>
-      <label><input type="radio" name="q2" value="سريعة"> سريعة</label><br>
-      <label><input type="radio" name="q2" value="سريعة جداً"> سريعة جداً</label><br><br>
-
-      <label>٣- كيف تقيم وضوح الإجراءات المطلوبة منك؟</label><br>
-      <label><input type="radio" name="q3" value="غير واضحة إطلاقًا"> غير واضحة إطلاقًا</label><br>
-      <label><input type="radio" name="q3" value="غير واضحة"> غير واضحة</label><br>
-      <label><input type="radio" name="q3" value="محايد"> محايد</label><br>
-      <label><input type="radio" name="q3" value="واضحة"> واضحة</label><br>
-      <label><input type="radio" name="q3" value="واضحة جدًا"> واضحة جدًا</label><br><br>
-
-      <label>٤- ما مدى احترافية الموظف أثناء تقديم الخدمة؟</label><br>
-      <label><input type="radio" name="q4" value="سيئة جداً"> سيئة جداً</label><br>
-      <label><input type="radio" name="q4" value="سيئة"> سيئة</label><br>
-      <label><input type="radio" name="q4" value="متوسطة"> متوسطة</label><br>
-      <label><input type="radio" name="q4" value="جيدة"> جيدة</label><br>
-      <label><input type="radio" name="q4" value="ممتازة"> ممتازة</label><br><br>
-
-      <label>٥- هل تنصح الآخرين باستخدام هذه الخدمة؟</label><br>
-      <label><input type="radio" name="q5" value="نعم"> نعم</label><br>
-      <label><input type="radio" name="q5" value="لا"> لا</label><br>
-      <label><input type="radio" name="q5" value="لست متأكداً"> لست متأكداً</label><br><br>
-
-      <label>٦- ما الذي يمكن تحسينه في هذه الخدمة؟</label><br>
-      <textarea name="q6" rows="4" style="width:100%;padding:10px;border-radius:6px;"></textarea><br><br>
-
-      <button type="submit" style="background:#006c35;color:white;padding:10px 20px;border:none;border-radius:6px;cursor:pointer;">إرسال الاستبيان</button>
-    </form>
-    <div id="thankYouMessage" style="display:none; margin-top:20px; color:#004d24; font-weight:bold;">
-      ✅ شكرًا لمشاركتك! تم تسجيل ملاحظاتك بنجاح.
-    </div>
   </div>
 
   <footer>
@@ -134,70 +87,29 @@
   </footer>
 
   <script>
-    function checkLogin() {
-      if (!localStorage.getItem("loggedIn")) {
-        alert("يرجى تسجيل الدخول أولاً.");
-        window.location.href = "login.html";
-      }
-    }
-    function addSubject(e) {
+    function addMaterial(e) {
       e.preventDefault();
-      const subject = document.getElementById("subject").value;
-      const priorityVal = document.getElementById("priority").value;
-      const priorityText = document.getElementById("priority").options[document.getElementById("priority").selectedIndex].text;
-      const day = document.getElementById("day").value;
-      const date = document.getElementById("date").value;
+      const subject = document.getElementById('subject').value;
+      const date = document.getElementById('date').value;
+      const priority = document.getElementById('priority').value;
 
-      const row = document.createElement("tr");
-      row.dataset.priority = priorityVal;
-      row.dataset.date = date;
-      row.innerHTML = `<td>${subject}</td><td>${priorityText}</td><td>${day}</td><td>${date}</td><td><input type='checkbox'></td>
-        <td><button class='edit-btn' onclick='editRow(this)'>تعديل</button><button class='delete-btn' onclick='deleteRow(this)'>حذف</button></td>`;
-      document.querySelector("#reviewTable tbody").appendChild(row);
-      sortTable();
-      document.getElementById("subject").value = "";
-      document.getElementById("date").value = "";
-    }
+      const table = document.getElementById('reviewTable').querySelector('tbody');
+      const row = document.createElement('tr');
 
-    function deleteRow(btn) {
-      btn.closest("tr").remove();
-    }
-    function editRow(btn) {
-      const row = btn.closest("tr");
-      const subject = prompt("تعديل المادة:", row.cells[0].innerText);
-      const priority = prompt("تعديل الأولوية:", row.cells[1].innerText);
-      const day = prompt("تعديل اليوم:", row.cells[2].innerText);
-      const date = prompt("تعديل التاريخ:", row.cells[3].innerText);
-      if (subject && priority && day && date) {
-        row.cells[0].innerText = subject;
-        row.cells[1].innerText = priority;
-        row.cells[2].innerText = day;
-        row.cells[3].innerText = date;
-        sortTable();
-      }
-    }
-    function sortTable() {
-      const rows = Array.from(document.querySelector("#reviewTable tbody").rows);
-      rows.sort((a, b) => {
-        const prioDiff = parseInt(a.dataset.priority) - parseInt(b.dataset.priority);
-        if (prioDiff !== 0) return prioDiff;
-        return new Date(a.dataset.date) - new Date(b.dataset.date);
-      });
-      const tbody = document.querySelector("#reviewTable tbody");
-      tbody.innerHTML = "";
-      rows.forEach(row => tbody.appendChild(row));
-    }
-    function submitSurvey(e) {
-      e.preventDefault();
-      const form = document.getElementById("feedbackForm");
-      const formData = new FormData(form);
-      const responses = {};
-      for (let [key, value] of formData.entries()) {
-        responses[key] = value;
-      }
-      localStorage.setItem("userSurvey", JSON.stringify(responses));
-      document.getElementById("feedbackForm").style.display = "none";
-      document.getElementById("thankYouMessage").style.display = "block";
+      row.innerHTML = `
+        <td>${subject}</td>
+        <td>${date}</td>
+        <td>${priority}</td>
+        <td><input type="checkbox"></td>
+        <td><button class="delete-btn" onclick="this.closest('tr').remove()">🗑️ حذف</button></td>
+      `;
+
+      table.appendChild(row);
+
+      // إعادة تعيين الحقول
+      document.getElementById('subject').value = "";
+      document.getElementById('date').value = "";
+      document.getElementById('priority').value = "عالية";
     }
   </script>
 </body>
